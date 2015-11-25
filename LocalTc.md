@@ -1,11 +1,11 @@
 ```C#
 
-            var localTc = new LocalTc();
+var localTc = new LocalTc();
 
-            var buildId = localTc.GetBuildParameter("build.id");
+var buildId = localTc.GetBuildParameter("build.id");
 
-            localTc.SetBuildParameter("parameter.name", "value1");
+localTc.SetBuildParameter("parameter.name", "value1");
 
-            localTc.ChangeBuildStatus(BuildStatus.Success);
+localTc.ChangeBuildStatus(BuildStatus.Success);
 
 ```
