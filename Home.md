@@ -22,3 +22,24 @@ var builds = new RemoteTc().Connect(_ => _.ToHost("tc"))
 
 
 ```
+For more examples about LocalTc see: [https://github.com/QualiSystems/FluentTc/wiki/RemoteTc](https://github.com/QualiSystems/FluentTc/wiki/RemoteTc)
+
+### LocalTc
+Is the single entry point accessing the current context within TeamCity runner. Is ideal for writing console applications to be executed from TeamCity steps. 
+
+Features:
+* Get/set of any build parameter
+* Accessing the list of changes
+* Change build status
+* Publish artifacts
+
+Example:
+```C#
+var localTc = new LocalTc();
+
+var buildId = localTc.GetBuildParameter("build.id");
+
+localTc.SetBuildParameter("parameter.name", "value1");
+
+```
+For more examples about LocalTc see: [https://github.com/QualiSystems/FluentTc/wiki/LocalTc](https://github.com/QualiSystems/FluentTc/wiki/LocalTc)
