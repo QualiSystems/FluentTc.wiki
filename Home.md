@@ -12,7 +12,11 @@ For example:
 
 ```C#
 var builds = new RemoteTc().Connect(_ => _.ToHost("tc"))
-    .GetBuilds(_ => _.BuildConfiguration(x => x.Id("bt2")).NotPersonal().NotRunning().Branch(_ => _.NotBranched()), 
+    .GetBuilds(
+        _ => _.BuildConfiguration(x => x.Id("bt2"))
+              .NotPersonal()
+              .NotRunning()
+              .Branch(_ => _.NotBranched()), 
         _ => _.Start(10).Count(5),
         _ => _.IncludeStartDate().IncludeFinishDate());
 
