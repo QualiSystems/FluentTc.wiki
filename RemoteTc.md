@@ -11,6 +11,17 @@ new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
 var project = new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
     .GetProjectById("FluentTc");
 
+// Create sub project with Id and Name
+project = new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
+    .CreateProject(_ => 
+      _.Name("New Project Name")
+      .Id("newProjectId")
+      .ParentProject(a => a.Name("FluentTc")));
+
+// Create project by Name in Root
+project = new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
+     .CreateProject(_ => _.Name("New Project Name"));
+
 // Get connected Agents
 var agents = new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
     .GetAgents(h => h.Connected());
