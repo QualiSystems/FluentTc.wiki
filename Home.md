@@ -22,7 +22,7 @@ var builds = new RemoteTc().Connect(_ => _.ToHost("tc"))
 
 
 ```
-For more examples about LocalTc see: [https://github.com/QualiSystems/FluentTc/wiki/RemoteTc](https://github.com/QualiSystems/FluentTc/wiki/RemoteTc)
+For more examples about RemoteTc see: [https://github.com/QualiSystems/FluentTc/wiki/RemoteTc](https://github.com/QualiSystems/FluentTc/wiki/RemoteTc)
 
 ### LocalTc
 Is the single entry point accessing the current context within TeamCity runner. Is ideal for writing console applications to be executed from TeamCity steps. 
