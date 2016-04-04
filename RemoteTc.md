@@ -5,11 +5,13 @@ RemoteTc the single entry point for all the TeamCity REST API methods with fluen
 ### Connecting to TeamCity
 **Connecting to TeamCity as a guest**
 ```C#
-IConnectedTc connectedTc = new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
+IConnectedTc connectedTc = new RemoteTc().Connect(a => a.ToHost("tc")
+   .AsGuest())
 ```
 **Connecting to TeamCity as specific user**
 ```C#
-IConnectedTc connectedTc = cnew RemoteTc().Connect(a => a.ToHost("tc").AsUser("MYUSERNAME", "MYPASSWORD"))
+IConnectedTc connectedTc = cnew RemoteTc().Connect(a => a.ToHost("tc")
+   .AsUser("MYUSERNAME", "MYPASSWORD"))
 ```
 
 ### Project operations
@@ -109,22 +111,24 @@ builds = connectedTc.GetBuilds(_ => _.Personal(),
 ```
 **Get 5 personal builds with default properties**
 ```C#
-builds = connectedTc.GetBuilds(_ => _.Personal(), _ => _.IncludeDefaults(), _ => _.Count(5),);
+builds = connectedTc.GetBuilds(_ => _.Personal(), 
+   _ => _.IncludeDefaults(), 
+   _ => _.Count(5));
 ```
 **Get 5 not personal builds from build configuration bt2 with default properties**
 ```C#
-builds = connectedTc.GetBuilds(_ => _
-       .BuildConfiguration(x => x.Id("bt2"))
+builds = connectedTc.GetBuilds(
+   _ => _.BuildConfiguration(x => x.Id("bt2"))
        .NotPersonal().NotRunning(), 
           _ => _.IncludeDefaults(),
           _ => _.Count(5));
 ```
 **Get last successful build by build configuration Id with changes**
 ```C#
-connectedTc.GetLastBuild(_ => _
-   .BuildConfiguration(__ => __.Id("FluentTc"))
-   .Status(BuildStatus.Success),
-    __ => __.IncludeChanges(c => c.IncludeComment()
+connectedTc.GetLastBuild(
+   _ => _.BuildConfiguration(__ => __.Id("FluentTc"))
+      .Status(BuildStatus.Success),
+   __ => __.IncludeChanges(c => c.IncludeComment()
                                  .IncludeFiles()
                                  .IncludeVcsRootInstance()));
 ```
@@ -140,16 +144,22 @@ connectedTc.EnableAgent(_ => _.Name("agent1"));
 ```
 **Get connected agents**
 ```C#
-var agents = connectedTc.GetAgents(h => h.Connected());
+var agents = connectedTc.GetAgents(
+   _ => _.Connected());
 ```
 **Get disconnected, enabled and authorized agents**
 ```C#
-var enabledAuthorizedButDisconnectedAgents = connectedTc.GetAgents(h => h.Disconnected().Enabled().Authorized());
+var enabledAuthorizedButDisconnectedAgents = connectedTc.GetAgents(
+   _ => _.Disconnected()
+      .Enabled()
+      .Authorized());
 ```
 ### Build Queue operations
 **Get builds queue from specific project by its Id**
 ```C#
-var buildQueue = connectedTc.GetBuildsQueue(_ => _.Project(__ => __.Id("OpenSourceProject")));
+var buildQueue = connectedTc.GetBuildsQueue(
+   _ => _.Project(
+      __ => __.Id("OpenSourceProject")));
 ```
 **Get builds queue from specific project by its ID and build configuration name**
 ```C#
@@ -162,5 +172,6 @@ var buildQueue2 = connectedTc
 **Remove builds from queue by project Id recursively**
 ```C#
 connectedTc.GetBuildConfigurationsRecursively("ProjectId")
-    .ForEach(c => connectedTc.RemoveBuildFromQueue(__ => __.BuildConfiguration(___ => ___.Id(c.Id))));
+    .ForEach(c => connectedTc.RemoveBuildFromQueue(
+        __ => __.BuildConfiguration(___ => ___.Id(c.Id))));
 ```
