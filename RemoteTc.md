@@ -91,15 +91,15 @@ buildConfiguration = connectecTc.CreateBuildConfiguration(
 ### Build operations
 **Get specific build by ID (with all the properties)**
 ```C#
-build = connectedTc.GetBuild(_ => _.Id(123456));
+Build build = connectedTc.GetBuild(_ => _.Id(123456));
 ```
 **Get builds triggered by user**
 ```C#
-connectedTc.GetBuilds(_ => _.TriggeredBy(u => u.Username(Username)))
+List<Build> builds = connectedTc.GetBuilds(_ => _.TriggeredBy(u => u.Username(Username)))
 ```
 **Get not personal builds, under build configuration bt2, under project OpenSourceProject, that ran on agent Agent01 on branch master**
 ```C#
-var builds = connectedTc
+List<Build> builds = connectedTc
     .GetBuilds(
         h =>
             h.BuildConfiguration(r => r.Id("bt2"))
