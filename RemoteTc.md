@@ -217,7 +217,7 @@ string downloadedFile = connectedTc.DownloadArtifacts(123, @"C:\DownloadedArtifa
 ```C#
 List<User> users = connectedTc.GetAllUsers();
 ```
-**GetUser**
+**Get user by username**
 ```C#
 User user = connectedTc.GetUser(_ => _.Username("borismod"))
 ```
