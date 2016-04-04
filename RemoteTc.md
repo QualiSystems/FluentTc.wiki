@@ -85,6 +85,10 @@ buildConfiguration = connectecTc.CreateBuildConfiguration(_ => _.Id("Trunk"), "c
 ```C#
 build = connectedTc.GetBuild(_ => _.Id(123456));
 ```
+**Get builds triggered by user**
+```C#
+connectedTc.GetBuilds(_ => _.TriggeredBy(u => u.Username(Username)))
+```
 **Get not personal builds, under build configuration bt2, under project OpenSourceProject, that ran on agent Agent01 on branch master**
 ```C#
 var builds = connectedTc
@@ -98,17 +102,31 @@ var builds = connectedTc
 ```
 **Get personal builds with additional properties: StartDate, FinishDate and StatusText**
 ```C#
-builds = connectedTc.GetBuilds(_ => _.Personal(), _ => _.DefaultCount(),
-        _ => _.IncludeStartDate().IncludeFinishDate().IncludeStatusText());
+builds = connectedTc.GetBuilds(_ => _.Personal(), 
+       _ => _.IncludeStartDate()
+            .IncludeFinishDate()
+            .IncludeStatusText());
 ```
 **Get 5 personal builds with default properties**
 ```C#
-builds = connectedTc.GetBuilds(_ => _.Personal(), _ => _.Count(5), _ => _.IncludeDefaults());
+builds = connectedTc.GetBuilds(_ => _.Personal(), _ => _.IncludeDefaults(), _ => _.Count(5),);
 ```
 **Get 5 not personal builds from build configuration bt2 with default properties**
 ```C#
-builds = connectedTc.GetBuilds(_ => _.BuildConfiguration(x => x.Id("bt2")).NotPersonal().NotRunning(), _ => _.Count(5),
-        _ => _.IncludeDefaults());
+builds = connectedTc.GetBuilds(_ => _
+       .BuildConfiguration(x => x.Id("bt2"))
+       .NotPersonal().NotRunning(), 
+          _ => _.IncludeDefaults(),
+          _ => _.Count(5));
+```
+**Get last successful build by build configuration Id with changes**
+```C#
+connectedTc.GetLastBuild(_ => _
+   .BuildConfiguration(__ => __.Id("FluentTc"))
+   .Status(BuildStatus.Success),
+    __ => __.IncludeChanges(c => c.IncludeComment()
+                                 .IncludeFiles()
+                                 .IncludeVcsRootInstance()));
 ```
 ### Agent operations
 
