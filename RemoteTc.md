@@ -39,7 +39,7 @@ project = connectedTc
 ```C#
 var buildConfiguration = conntectedTc.GetBuildConfiguration(_ => _.Id("bt2"));
 ```
-** Get all the build configuration under a project**
+**Get all the build configuration under a project**
 ```C#
 var buildConfigurations = connectedTc.GetBuildConfigurations(_ => _.Project(__ => __.Id("Trunk")));
 ```
