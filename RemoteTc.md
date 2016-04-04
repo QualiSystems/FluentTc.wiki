@@ -1,26 +1,103 @@
+RemoteTc methods
+
+RemoteTc the single entry point for all the TeamCity REST API methods with fluent API. 
+
+### Connecting to TeamCity
+
+## Connecting to TeamCity as Guest
 ```C#
-// Disable agent by IP
-new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
-    .DisableAgent(_ => _.Ip("127.0.0.1"));
+IConnectedTc connectedTc = cnew RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
+```
+## Connecting to TeamCity as specific user
+```C#
+IConnectedTc connectedTc = cnew RemoteTc().Connect(a => a.ToHost("tc").AsUser("MYUSERNAME", "MYPASSWORD"))
+```
 
-// Enable agent by name
-new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
-    .EnableAgent(_ => _.Name("agent1"));
-
-// Get project by ID
-var project = new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
-    .GetProjectById("FluentTc");
-
-// Create sub project with Id and Name
-project = new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
+### Project operations
+## Get all projects
+```C#
+var allProjects = connectedTc.GetAllProjects();
+```
+## Get project by ID
+```C#
+var project = connectedTc.GetProjectById("FluentTc");
+```
+## Create sub project with Id and Name
+```C#
+project = connectedTc
     .CreateProject(_ => 
       _.Name("New Project Name")
       .Id("newProjectId")
       .ParentProject(a => a.Name("FluentTc")));
+```
+## Create project by Name in Root
+```C#
+var project = connectedTc.CreateProject(_ => _.Name("New Project Name"));
+```
+### Build configurations
+## Get specific build by ID (with all the properties)
+```C#
+build = connectedTc.GetBuild(_ => _.Id(123456));
+```
+## Get build configuration by ID
+```C#
+var buildConfiguration = conntectedTc.GetBuildConfiguration(_ => _.Id("bt2"));
+```
+## Retrieves all the build configuration under a project
+```C#
+var buildConfigurations = connectedTc.GetBuildConfigurations(_ => _.Project(__ => __.Id("Trunk")));
+```
+## Retrieves all the build configuration under a project recursively
+```C#
+buildConfigurations = connectedTc.GetBuildConfigurations(_ => _.ProjectRecursively(__ => __.Id("Trunk")));
+```
+## Set build parameters on build configuration bt2
+```C#
+connectedTc
+    .SetParameters(_ => _.Id("bt2"),
+        _ => _.Parameter("name", "value").Parameter("name2", "value"));
+```
+## Run build configuration bt2
+```C#
+connectedTc
+    .RunBuildConfiguration(_ => _.Id("bt2"));
+```
+## Run build configuration bt2 with custom build parameters
+```C#
+connectedTc
+    .RunBuildConfiguration(_ => _.Id("bt2"),
+        _ => _.Parameter("name", "value").Parameter("name2", "value"));
+```
 
-// Create project by Name in Root
-project = new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
-     .CreateProject(_ => _.Name("New Project Name"));
+## Run build configuration bt2 on specific agent
+```C#
+connectedTc
+    .RunBuildConfiguration(having => having.Id("bt2"), onAgent => onAgent.Name("agent1"));
+```
+## Run build configuration bt2 on specific agent with custom parameters
+```C#
+connectecTc
+    .RunBuildConfiguration(_ => _.Id("bt2"), _ => _.Name("agent1"),
+        _ => _.Parameter("name", "value").Parameter("name2", "value"));
+```
+## Create build configuration under a project
+```C#
+buildConfiguration = connectecTc.CreateBuildConfiguration(_ => _.Id("Trunk"), "config name");
+```
+### Agent operations
+
+## Disable agent by IP
+```C#
+connectedTc.DisableAgent(_ => _.Ip("127.0.0.1"));
+```
+## Enable agent by name
+```C#
+connectedTc.EnableAgent(_ => _.Name("agent1"));
+```
+
+
+
+
 
 // Get connected Agents
 var agents = new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
@@ -70,50 +147,6 @@ builds = new RemoteTc().Connect(_ => _.ToHost("tc"))
     .GetBuilds(_ => _.BuildConfiguration(x => x.Id("bt2")).NotPersonal().NotRunning(), _ => _.Count(5),
         _ => _.IncludeDefaults());
 
-// Get specific build by ID (with all the properties)
-build = new RemoteTc().Connect(_ => _.ToHost("tc"))
-    .GetBuild(_ => _.Id(123456));
 
-// Get build configuration by ID
-var buildConfiguration = new RemoteTc().Connect(_ => _.ToHost("tc"))
-    .GetBuildConfiguration(_ => _.Id("bt2"));
 
-// Retrieves all the build configuration under a project
-var buildConfigurations = new RemoteTc().Connect(_ => _.ToHost("tc").AsGuest())
-    .GetBuildConfigurations(_ => _.Project(__ => __.Id("Trunk")));
-
-// Retrieves all the build configuration under a project recursively
-buildConfigurations = new RemoteTc().Connect(_ => _.ToHost("tc").AsGuest())
-    .GetBuildConfigurations(_ => _.ProjectRecursively(__ => __.Id("Trunk")));
-
-// Set build parameters on build configuration bt2
-new RemoteTc().Connect(_ => _.ToHost("tc"))
-    .SetParameters(_ => _.Id("bt2"),
-        _ => _.Parameter("name", "value").Parameter("name2", "value"));
-
-// Run build configuration bt2
-new RemoteTc().Connect(_ => _.ToHost("tc"))
-    .RunBuildConfiguration(_ => _.Id("bt2"));
-
-// Run build configuration bt2 with custom build parameters
-new RemoteTc().Connect(_ => _.ToHost("tc"))
-    .RunBuildConfiguration(_ => _.Id("bt2"),
-        _ => _.Parameter("name", "value").Parameter("name2", "value"));
-
-// Run build configuration bt2 on specific agent
-new RemoteTc().Connect(_ => _.ToHost("tc"))
-    .RunBuildConfiguration(having => having.Id("bt2"), onAgent => onAgent.Name("agent1"));
-
-// Run build configuration bt2 on specific agent with custom parameters
-new RemoteTc().Connect(_ => _.ToHost("tc"))
-    .RunBuildConfiguration(_ => _.Id("bt2"), _ => _.Name("agent1"),
-        _ => _.Parameter("name", "value").Parameter("name2", "value"));
-
-// Create build configuration under a project
-buildConfiguration = new RemoteTc().Connect(_ => _.ToHost("tc"))
-    .CreateBuildConfiguration(_ => _.Id("Trunk"), "config name");
-
-// Retrieves all the projects
-var allProjects = new RemoteTc().Connect(_ => _.ToHost("tc").AsGuest())
-    .GetAllProjects();
 ```
