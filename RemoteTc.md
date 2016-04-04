@@ -21,7 +21,7 @@ var allProjects = connectedTc.GetAllProjects();
 ```C#
 var project = connectedTc.GetProjectById("FluentTc");
 ```
-**Create project with specific Name **
+**Create project with specific Name**
 ```C#
 var project = connectedTc.CreateProject(_ => _.Name("New Project Name"));
 ```
