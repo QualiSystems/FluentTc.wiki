@@ -5,7 +5,7 @@ RemoteTc the single entry point for all the TeamCity REST API methods with fluen
 ### Connecting to TeamCity
 **Connecting to TeamCity as a guest**
 ```C#
-IConnectedTc connectedTc = cnew RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
+IConnectedTc connectedTc = new RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
 ```
 **Connecting to TeamCity as specific user**
 ```C#
@@ -21,6 +21,10 @@ var allProjects = connectedTc.GetAllProjects();
 ```C#
 var project = connectedTc.GetProjectById("FluentTc");
 ```
+**Create project with specific Name **
+```C#
+var project = connectedTc.CreateProject(_ => _.Name("New Project Name"));
+```
 **Create sub project with Id and Name**
 ```C#
 project = connectedTc
@@ -29,10 +33,7 @@ project = connectedTc
       .Id("newProjectId")
       .ParentProject(a => a.Name("FluentTc")));
 ```
-**Create project by Name in Root**
-```C#
-var project = connectedTc.CreateProject(_ => _.Name("New Project Name"));
-```
+
 ### Build configuration operations
 **Get build configuration by Id**
 ```C#
