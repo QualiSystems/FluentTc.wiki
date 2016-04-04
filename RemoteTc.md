@@ -45,11 +45,11 @@ connectedTc.SetProjectParameters(
 ### Build configuration operations
 **Get build configuration by Id**
 ```C#
-var buildConfiguration = conntectedTc.GetBuildConfiguration(_ => _.Id("bt2"));
+BuildConfiguration buildConfiguration = conntectedTc.GetBuildConfiguration(_ => _.Id("bt2"));
 ```
 **Get all the build configurations under a specific project**
 ```C#
-var buildConfigurations = connectedTc.GetBuildConfigurations(
+BuildConfiguration buildConfigurations = connectedTc.GetBuildConfigurations(
     _ => _.Project(__ => __.Id("Trunk")));
 ```
 **Get all the build configurations under a project recursively**
@@ -89,7 +89,7 @@ connectecTc
 ```
 **Create build configuration under a project**
 ```C#
-buildConfiguration = connectecTc.CreateBuildConfiguration(
+BuildConfiguration buildConfiguration = connectecTc.CreateBuildConfiguration(
     _ => _.Id("Trunk"), "config name");
 ```
 **Attach build configuration to template**
@@ -111,7 +111,9 @@ Build build = connectedTc.GetBuild(_ => _.Id(123456));
 ```
 **Get builds triggered by user**
 ```C#
-List<Build> builds = connectedTc.GetBuilds(_ => _.TriggeredBy(u => u.Username(Username)))
+List<Build> builds = connectedTc.GetBuilds(
+    _ => _.TriggeredBy(
+        __ => __.Username(Username)))
 ```
 **Get not personal builds, under build configuration bt2, under project OpenSourceProject, that ran on agent Agent01 on branch master**
 ```C#
