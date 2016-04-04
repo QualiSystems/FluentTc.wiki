@@ -43,11 +43,13 @@ var buildConfiguration = conntectedTc.GetBuildConfiguration(_ => _.Id("bt2"));
 ```
 **Get all the build configuration under a project**
 ```C#
-var buildConfigurations = connectedTc.GetBuildConfigurations(_ => _.Project(__ => __.Id("Trunk")));
+var buildConfigurations = connectedTc.GetBuildConfigurations(
+    _ => _.Project(__ => __.Id("Trunk")));
 ```
 **Get all the build configurations under a project recursively**
 ```C#
-buildConfigurations = connectedTc.GetBuildConfigurations(_ => _.ProjectRecursively(__ => __.Id("Trunk")));
+buildConfigurations = connectedTc.GetBuildConfigurations(
+    _ => _.ProjectRecursively(__ => __.Id("Trunk")));
 ```
 **Set build parameters on build configuration by its Id**
 ```C#
@@ -70,7 +72,9 @@ connectedTc
 **Run build configuration by its Id on specific agent**
 ```C#
 connectedTc
-    .RunBuildConfiguration(having => having.Id("bt2"), onAgent => onAgent.Name("agent1"));
+    .RunBuildConfiguration(
+        having => having.Id("bt2"), 
+        onAgent => onAgent.Name("agent1"));
 ```
 **Run build configuration by its Id on specific agent with custom parameters**
 ```C#
@@ -80,7 +84,8 @@ connectecTc
 ```
 **Create build configuration under a project**
 ```C#
-buildConfiguration = connectecTc.CreateBuildConfiguration(_ => _.Id("Trunk"), "config name");
+buildConfiguration = connectecTc.CreateBuildConfiguration(
+    _ => _.Id("Trunk"), "config name");
 ```
 ### Build operations
 **Get specific build by ID (with all the properties)**
