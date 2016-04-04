@@ -2,26 +2,26 @@
 
 RemoteTc the single entry point for all the TeamCity REST API methods with fluent API. 
 
-## Connecting to TeamCity
+### Connecting to TeamCity
 **Connecting to TeamCity as a guest**
 ```C#
 IConnectedTc connectedTc = cnew RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
 ```
-### Connecting to TeamCity as specific user
+**Connecting to TeamCity as specific user**
 ```C#
 IConnectedTc connectedTc = cnew RemoteTc().Connect(a => a.ToHost("tc").AsUser("MYUSERNAME", "MYPASSWORD"))
 ```
 
-## Project operations
-### Get all projects
+### Project operations
+**Get all projects**
 ```C#
 var allProjects = connectedTc.GetAllProjects();
 ```
-### Get project by ID
+**Get project by Id**
 ```C#
 var project = connectedTc.GetProjectById("FluentTc");
 ```
-### Create sub project with Id and Name
+**Create sub project with Id and Name**
 ```C#
 project = connectedTc
     .CreateProject(_ => 
@@ -29,62 +29,62 @@ project = connectedTc
       .Id("newProjectId")
       .ParentProject(a => a.Name("FluentTc")));
 ```
-### Create project by Name in Root
+**Create project by Name in Root**
 ```C#
 var project = connectedTc.CreateProject(_ => _.Name("New Project Name"));
 ```
-## Build configuration operations
-### Get build configuration by ID
+### Build configuration operations
+**Get build configuration by Id**
 ```C#
 var buildConfiguration = conntectedTc.GetBuildConfiguration(_ => _.Id("bt2"));
 ```
-### Retrieves all the build configuration under a project
+** Get all the build configuration under a project**
 ```C#
 var buildConfigurations = connectedTc.GetBuildConfigurations(_ => _.Project(__ => __.Id("Trunk")));
 ```
-## #Retrieves all the build configurations under a project recursively
+**Get all the build configurations under a project recursively**
 ```C#
 buildConfigurations = connectedTc.GetBuildConfigurations(_ => _.ProjectRecursively(__ => __.Id("Trunk")));
 ```
-### Set build parameters on build configuration bt2
+**Set build parameters on build configuration by its Id**
 ```C#
 connectedTc
     .SetParameters(_ => _.Id("bt2"),
         _ => _.Parameter("name", "value").Parameter("name2", "value"));
 ```
-### Run build configuration by its Id
+**Run build configuration by its Id**
 ```C#
 connectedTc
     .RunBuildConfiguration(_ => _.Id("bt2"));
 ```
-### Run build configuration by its Id with custom build parameters
+**Run build configuration by its Id with custom build parameters**
 ```C#
 connectedTc
     .RunBuildConfiguration(_ => _.Id("bt2"),
         _ => _.Parameter("name", "value").Parameter("name2", "value"));
 ```
 
-### Run build configuration by its Id on specific agent
+**Run build configuration by its Id on specific agent**
 ```C#
 connectedTc
     .RunBuildConfiguration(having => having.Id("bt2"), onAgent => onAgent.Name("agent1"));
 ```
-### Run build configuration by its Id on specific agent with custom parameters
+**Run build configuration by its Id on specific agent with custom parameters**
 ```C#
 connectecTc
     .RunBuildConfiguration(_ => _.Id("bt2"), _ => _.Name("agent1"),
         _ => _.Parameter("name", "value").Parameter("name2", "value"));
 ```
-### Create build configuration under a project
+**Create build configuration under a project**
 ```C#
 buildConfiguration = connectecTc.CreateBuildConfiguration(_ => _.Id("Trunk"), "config name");
 ```
-## Build operations
-### Get specific build by ID (with all the properties)
+### Build operations
+**Get specific build by ID (with all the properties)**
 ```C#
 build = connectedTc.GetBuild(_ => _.Id(123456));
 ```
-### Get not personal builds, under build configuration bt2, under project OpenSourceProject, that ran on agent Agent01 on branch master
+**Get not personal builds, under build configuration bt2, under project OpenSourceProject, that ran on agent Agent01 on branch master**
 ```C#
 var builds = connectedTc
     .GetBuilds(
@@ -95,44 +95,44 @@ var builds = connectedTc
                 .AgentName("Agent01")
                 .Branch(b => b.Name("master")));
 ```
-### Get personal builds with additional properties: StartDate, FinishDate and StatusText
+**Get personal builds with additional properties: StartDate, FinishDate and StatusText**
 ```C#
 builds = connectedTc.GetBuilds(_ => _.Personal(), _ => _.DefaultCount(),
         _ => _.IncludeStartDate().IncludeFinishDate().IncludeStatusText());
 ```
-### Get 5 personal builds with default properties
+**Get 5 personal builds with default properties**
 ```C#
 builds = connectedTc.GetBuilds(_ => _.Personal(), _ => _.Count(5), _ => _.IncludeDefaults());
 ```
-### Get 5 not personal builds from build configuration bt2 with default properties
+**Get 5 not personal builds from build configuration bt2 with default properties**
 ```C#
 builds = connectedTc.GetBuilds(_ => _.BuildConfiguration(x => x.Id("bt2")).NotPersonal().NotRunning(), _ => _.Count(5),
         _ => _.IncludeDefaults());
 ```
-## Agent operations
+### Agent operations
 
-### Disable agent by IP
+**Disable agent by IP**
 ```C#
 connectedTc.DisableAgent(_ => _.Ip("127.0.0.1"));
 ```
-### Enable agent by name
+**Enable agent by name**
 ```C#
 connectedTc.EnableAgent(_ => _.Name("agent1"));
 ```
-### Get connected Agents
+**Get connected agents**
 ```C#
 var agents = connectedTc.GetAgents(h => h.Connected());
 ```
-### Get disconnected, enabled and authorized agents
+**Get disconnected, enabled and authorized agents**
 ```C#
 var enabledAuthorizedButDisconnectedAgents = connectedTc.GetAgents(h => h.Disconnected().Enabled().Authorized());
 ```
-## Build Queue operations
-### Get builds queue from specific project by its ID
+### Build Queue operations
+**Get builds queue from specific project by its Id**
 ```C#
 var buildQueue = connectedTc.GetBuildsQueue(_ => _.Project(__ => __.Id("OpenSourceProject")));
 ```
-### Get builds queue from specific project by its ID and build configuration name
+**Get builds queue from specific project by its ID and build configuration name**
 ```C#
 var buildQueue2 = connectedTc
     .GetBuildsQueue(
@@ -140,7 +140,7 @@ var buildQueue2 = connectedTc
             __.Project(___ => ___.Id("OpenSourceProject"))
                 .BuildConfiguration(b => b.Name("FluentTc")));
 ```
-### Remove builds from queue by project Id recursively 
+**Remove builds from queue by project Id recursively**
 ```C#
 connectedTc.GetBuildConfigurationsRecursively("ProjectId")
     .ForEach(c => connectedTc.RemoveBuildFromQueue(__ => __.BuildConfiguration(___ => ___.Id(c.Id))));
