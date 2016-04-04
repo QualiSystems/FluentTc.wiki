@@ -1,6 +1,7 @@
 #RemoteTc methods
 
-RemoteTc the single entry point for all the TeamCity REST API methods with fluent API. 
+RemoteTc the single entry point for all the TeamCity REST API methods with fluent API. Below are some examples for using the FluentTc with its RemoteTc class. For full list of possibilities, explore it installing the package. 
+**You'll be surprised how easy it is!**
 
 ### Connecting to TeamCity
 **Connecting to TeamCity as a guest**
