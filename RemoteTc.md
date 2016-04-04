@@ -36,7 +36,12 @@ project = connectedTc
       .Id("newProjectId")
       .ParentProject(a => a.Name("FluentTc")));
 ```
-
+**Set project parameter**
+```C#
+connectedTc.SetProjectParameters(
+    _ => _.Id("ProjectId"), 
+    __ => __.Parameter("param1", "value1"));
+```
 ### Build configuration operations
 **Get build configuration by Id**
 ```C#
@@ -49,19 +54,19 @@ var buildConfigurations = connectedTc.GetBuildConfigurations(
 ```
 **Get all the build configurations under a project recursively**
 ```C#
-buildConfigurations = connectedTc.GetBuildConfigurations(
+IList<BuildConfiguration> buildConfigurations = connectedTc.GetBuildConfigurations(
     _ => _.ProjectRecursively(__ => __.Id("Trunk")));
 ```
 **Set build parameters on build configuration by its Id**
 ```C#
-connectedTc
-    .SetParameters(_ => _.Id("bt2"),
-        _ => _.Parameter("name", "value").Parameter("name2", "value"));
+connectedTc.SetBuildConfigurationParameters(
+    _ => _.Id("bt2"),
+    _ => _.Parameter("name", "value")
+        .Parameter("name2", "value"));
 ```
 **Run build configuration by its Id**
 ```C#
-connectedTc
-    .RunBuildConfiguration(_ => _.Id("bt2"));
+connectedTc.RunBuildConfiguration(_ => _.Id("bt2"));
 ```
 **Run build configuration by its Id with custom build parameters**
 ```C#
@@ -69,7 +74,6 @@ connectedTc
     .RunBuildConfiguration(_ => _.Id("bt2"),
         _ => _.Parameter("name", "value").Parameter("name2", "value"));
 ```
-
 **Run build configuration by its Id on specific agent**
 ```C#
 connectedTc
@@ -88,6 +92,18 @@ connectecTc
 buildConfiguration = connectecTc.CreateBuildConfiguration(
     _ => _.Id("Trunk"), "config name");
 ```
+**Attach build configuration to template**
+```C#
+connectedTc.AttachBuildConfigurationToTemplate(
+    _ => _.Name("FluentTc"), 
+    "BuildTemplateId");
+```
+**Get investigation of build configuration by its Id**
+```C#
+Investigation investigation = connectedTc
+    .GetInvestigation(_ => _.Id("fluentTc"));
+```
+
 ### Build operations
 **Get specific build by ID (with all the properties)**
 ```C#
@@ -161,6 +177,10 @@ var enabledAuthorizedButDisconnectedAgents = connectedTc.GetAgents(
       .Authorized());
 ```
 ### Build Queue operations
+**Get builds queue**
+```C#
+List<Build> buildQueue = connectedTc.GetBuildsQueue();
+```
 **Get builds queue from specific project by its Id**
 ```C#
 var buildQueue = connectedTc.GetBuildsQueue(
@@ -181,3 +201,22 @@ connectedTc.GetBuildConfigurationsRecursively("ProjectId")
     .ForEach(c => connectedTc.RemoveBuildFromQueue(
         __ => __.BuildConfiguration(___ => ___.Id(c.Id))));
 ```
+### Artifacts operations
+**Download artifacts**
+```C#
+List<string> downloadedFiles = connectedTc.DownloadArtifacts(123, @"C:\DownloadedArtifacts");
+```
+**Download specific file from artifacts**
+```C#
+string downloadedFile = connectedTc.DownloadArtifacts(123, @"C:\DownloadedArtifacts", "binaries.zip");
+```
+### User operations
+**Get all users**
+```C#
+List<User> users = connectedTc.GetAllUsers();
+```
+**GetUser**
+```C#
+User user = connectedTc.GetUser(_ => _.Username("borismod"))
+```
+
