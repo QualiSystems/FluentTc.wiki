@@ -3,8 +3,7 @@
 RemoteTc the single entry point for all the TeamCity REST API methods with fluent API. 
 
 ## Connecting to TeamCity
-
-### Connecting to TeamCity as a guest
+**Connecting to TeamCity as a guest**
 ```C#
 IConnectedTc connectedTc = cnew RemoteTc().Connect(a => a.ToHost("tc").AsGuest())
 ```
