@@ -42,6 +42,23 @@ connectedTc.SetProjectParameters(
     _ => _.Id("ProjectId"), 
     __ => __.Parameter("param1", "value1"));
 ```
+
+** Set project's name and description**
+```C#
+connectedTc.SetProjectConfigurationField(
+    having => having.Id("ProjectId"), 
+    fields => fields.Name("New Name")
+        .Description("New description));
+```
+
+** Move project to archive**
+```C#
+connectedTc.SetProjectConfigurationField(
+    having => having.Id("ProjectId"), 
+    fields => fields.Arvchive());
+```
+
+
 ### Build configuration operations
 **Get build configuration by Id**
 ```C#
@@ -64,6 +81,30 @@ connectedTc.SetBuildConfigurationParameters(
     _ => _.Parameter("name", "value")
         .Parameter("name2", "value"));
 ```
+
+**Set build configuration's name and description
+```C#
+connectedTc.SetBuildConfigurationField(
+    _ => _.Id("BuildId"), 
+    __ => __.Name("New name")
+        .Description(description));
+```
+
+**Pause build configuration**
+```C#
+connectedTc.SetBuildConfigurationField(
+    _ => _.Id("BuildId"), 
+    __ => __.Paused());
+```
+
+**Unpause build configuration**
+```C#
+connectedTc.SetBuildConfigurationField(
+    _ => _.Id("BuildId"), 
+    __ => __.NotPaused());
+```
+
+
 **Run build configuration by its Id**
 ```C#
 connectedTc.RunBuildConfiguration(_ => _.Id("bt2"));
