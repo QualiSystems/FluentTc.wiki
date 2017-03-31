@@ -82,7 +82,7 @@ connectedTc.SetBuildConfigurationParameters(
         .Parameter("name2", "value"));
 ```
 
-**Set build configuration's name and description
+**Set build configuration's name and description**
 ```C#
 connectedTc.SetBuildConfigurationField(
     _ => _.Id("BuildId"), 
@@ -244,7 +244,19 @@ connectedTc.GetBuildConfigurationsRecursively("ProjectId")
     .ForEach(c => connectedTc.RemoveBuildFromQueue(
         __ => __.BuildConfiguration(___ => ___.Id(c.Id))));
 ```
+
 ### Artifacts operations
+
+**Download artifacts of latest successful build**
+```C#
+IBuild lastSuccessfulBuild = connectedTc.GetLastBuild(having => 
+    having.BuildConfiguration(with => with.Id("FluentTc"))
+        .Status(BuildStatus.Success))
+    
+IList<string> downloadedFiles = connectedTc.DownloadArtifacts(lastSuccessfulBuild.Id, 
+    @"C:\DownloadedArtifacts");
+```
+
 **Download artifacts**
 ```C#
 List<string> downloadedFiles = connectedTc.DownloadArtifacts(123, @"C:\DownloadedArtifacts");
