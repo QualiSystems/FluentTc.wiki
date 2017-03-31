@@ -43,7 +43,7 @@ connectedTc.SetProjectParameters(
     __ => __.Parameter("param1", "value1"));
 ```
 
-** Set project's name and description**
+**Set project's name and description**
 ```C#
 connectedTc.SetProjectConfigurationField(
     having => having.Id("ProjectId"), 
@@ -51,7 +51,7 @@ connectedTc.SetProjectConfigurationField(
         .Description("New description));
 ```
 
-** Move project to archive**
+**Move project to archive**
 ```C#
 connectedTc.SetProjectConfigurationField(
     having => having.Id("ProjectId"), 
