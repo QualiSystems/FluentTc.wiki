@@ -137,7 +137,7 @@ connectecTc
          custom => custom.OnBranch("develop"));         
 ```
 
-**Run build configuration by its Id on develop branch, with comment, as personal build, queue on top, rebuild all dependencies and clean sources **
+**Run build configuration by its Id on develop branch, with comment, as personal build, queue on top, rebuild all dependencies and clean sources**
 ```C#
 connectecTc
     .RunBuildConfiguration(
