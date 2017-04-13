@@ -122,11 +122,32 @@ connectedTc
         having => having.Id("bt2"), 
         onAgent => onAgent.Name("agent1"));
 ```
-**Run build configuration by its Id on specific agent with custom parameters**
+**Run build configuration by its Id on on branch**
 ```C#
 connectecTc
-    .RunBuildConfiguration(_ => _.Id("bt2"), _ => _.Name("agent1"),
-        _ => _.Parameter("name", "value").Parameter("name2", "value"));
+    .RunBuildConfiguration(
+         having => having.Id("bt2"),
+         custom => custom.OnBranch("develop"));         
+```
+**Run build configuration by its Id on on branch**
+```C#
+connectecTc
+    .RunBuildConfiguration(
+         having => having.Id("bt2"),
+         custom => custom.OnBranch("develop"));         
+```
+
+**Run build configuration by its Id on develop branch, with comment, as personal build, queue on top, rebuild all dependencies and clean sources **
+```C#
+connectecTc
+    .RunBuildConfiguration(
+         having => having.Id("bt2"), 
+         custom => custom.OnBranch("develop")
+                    .WithComment("personal build on develop")
+                    .AsPersonal()
+                    .QueueAtTop()
+                    .RebuildAllDependencies()
+                    .WithCleanSources());
 ```
 **Create build configuration under a project**
 ```C#
