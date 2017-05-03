@@ -167,7 +167,7 @@ Investigation investigation = connectedTc
 ```
 
 # VCS Root operations
-**Create a VCS root **
+**Create a VCS root**
 ```C#
 VcsRoot vcsRoot = connectedTc.CreateVcsRoot(vcsRoot => vcsRoot
                 .AgentCleanFilePolicy(AgentCleanFilePolicy.AllIgnoredUntrackedFiles)
