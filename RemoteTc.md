@@ -166,6 +166,33 @@ Investigation investigation = connectedTc
     .GetInvestigation(_ => _.Id("fluentTc"));
 ```
 
+# VCS Root operations
+**Create a VCS root **
+```C#
+VcsRoot vcsRoot = connectedTc.CreateVcsRoot(vcsRoot => vcsRoot
+                .AgentCleanFilePolicy(AgentCleanFilePolicy.AllIgnoredUntrackedFiles)
+                .AgentCleanPolicy(AgentCleanPolicy.Always)
+                .AuthMethod(AuthMethod.Anonymous)
+                .Branch("refs/head/develop")
+                .BranchSpec("+:refs/head/feature/*")
+                .Id("VcsRootId")
+                .IgnoreKnownHosts()
+                .Name("VcsRootName")
+                .Password("Password")
+                .ProjectId("FluentTc")
+                .CheckoutSubModule()
+                .Url(new Uri("https://github.com/QualiSystems/FluentTc.git"))
+                .UseAlternates()
+                .Username("borismod")
+                .UserNameStyle(UserNameStyle.AuthorName));
+```
+**Attach VCS root to build configuration**
+```C#
+connectedTc.AttachVcsRootToBuildConfiguration(
+                buildConfiguration => buildConfiguration.Id("BuildId"), 
+                vcsRoot => vcsRoot.Id(vcsRoot.Id)
+                                  .CheckoutRules("*=>src"));
+```
 ### Build operations
 **Get specific build by ID (with all the properties)**
 ```C#
