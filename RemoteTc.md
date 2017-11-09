@@ -1,4 +1,4 @@
-#RemoteTc methods
+# RemoteTc methods
 
 RemoteTc the single entry point for all the TeamCity REST API methods with fluent API. Below are some examples for using the FluentTc with its RemoteTc class. For full list of possibilities, explore it installing the package. 
 **You'll be surprised how easy it is!**
@@ -11,7 +11,7 @@ IConnectedTc connectedTc = new RemoteTc().Connect(a => a.ToHost("tc")
 ```
 **Connecting to TeamCity as specific user**
 ```C#
-IConnectedTc connectedTc = cnew RemoteTc().Connect(a => a.ToHost("tc")
+IConnectedTc connectedTc = new RemoteTc().Connect(a => a.ToHost("tc")
    .AsUser("MYUSERNAME", "MYPASSWORD"))
 ```
 
@@ -167,7 +167,7 @@ Investigation investigation = connectedTc
 ```
 
 # VCS Root operations
-**Create a VCS root**
+**Create a VCS root using anonymous authentication**
 ```C#
 VcsRoot vcsRoot = connectedTc.CreateVcsRoot(vcsRoot => vcsRoot
                 .AgentCleanFilePolicy(AgentCleanFilePolicy.AllIgnoredUntrackedFiles)
@@ -186,6 +186,17 @@ VcsRoot vcsRoot = connectedTc.CreateVcsRoot(vcsRoot => vcsRoot
                 .Username("borismod")
                 .UserNameStyle(UserNameStyle.AuthorName));
 ```
+
+**Create a VCS root with SSH authentication **
+```C#
+VcsRoot vcsRoot = connectedTc.CreateVcsRoot(__ => __
+                 .ProjectId("ProjectId")
+                 .Id("VcsRootId")
+                 .Name("VcsRootName")
+                 .AuthMethod(AuthMethod.TeamcitySshKey)
+                 .TeamcitySshKey("keyName");
+```
+
 **Attach VCS root to build configuration**
 ```C#
 connectedTc.AttachVcsRootToBuildConfiguration(
